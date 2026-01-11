@@ -1,0 +1,145 @@
+GigFinder Mobile App - Complete File Structure
+===============================================
+
+mobile/
+│
+├── 📄 Configuration Files
+│   ├── package.json              # Dependencies and scripts
+│   ├── tsconfig.json             # TypeScript configuration
+│   ├── app.json                  # Expo configuration
+│   ├── .gitignore               # Git ignore rules
+│   └── App.tsx                   # Root component
+│
+├── 📚 Documentation
+│   ├── README.md                 # Full documentation
+│   ├── QUICKSTART.md            # Quick start guide
+│   ├── PROJECT_OVERVIEW.md      # Project overview
+│   └── FILE_STRUCTURE.txt       # This file
+│
+└── src/
+    │
+    ├── 🎨 components/           # Reusable UI Components
+    │   ├── EventCard.tsx        # Concert/event card with match %
+    │   ├── VenueCard.tsx        # Venue information card
+    │   ├── CityFilter.tsx       # City selection buttons
+    │   └── index.ts             # Component exports
+    │
+    ├── 📱 screens/              # App Screens
+    │   ├── FeedScreen.tsx       # Main feed (Top Matches, Upcoming Gigs, Local Vibe)
+    │   ├── MusicScreen.tsx      # Import Playlist & Photo Scan options
+    │   ├── CameraScreen.tsx     # Camera view for poster scanning
+    │   ├── ProfileScreen.tsx    # Login/profile screen
+    │   └── index.ts             # Screen exports
+    │
+    ├── 🧭 navigation/           # Navigation Configuration
+    │   └── TabNavigator.tsx     # Bottom tab navigator (3 tabs)
+    │
+    ├── 🔌 services/             # API & External Services
+    │   └── api.ts               # Backend API integration
+    │                            #   - Auth API (login, Google, current user)
+    │                            #   - Events API (recommended, upcoming, search)
+    │                            #   - Venues API (by city, details)
+    │                            #   - Music API (analyze, sync, poster scan)
+    │
+    ├── 📝 types/                # TypeScript Definitions
+    │   └── index.ts             # Interfaces for Event, Venue, User, etc.
+    │
+    └── ⚙️ constants/            # App Constants
+        └── colors.ts            # Design system (colors, spacing, fonts)
+                                 #   - Orange/coral theme (#FF7A3D)
+                                 #   - Purple accents (#9C6FDE)
+                                 #   - Spacing, border radius, font sizes
+
+Key Files Explained
+===================
+
+📱 SCREENS (4 screens total):
+
+1. FeedScreen.tsx (Main Tab - 🎵)
+   - User profile with "YouTube Music Synced" badge
+   - Top Match for You section (events with match %)
+   - Upcoming Gigs horizontal carousel
+   - Local Vibe venues with city filters
+   - Pull to refresh
+
+2. CameraScreen.tsx (Center Tab - 📷)
+   - Live camera view
+   - Permission handling (with retry)
+   - Gallery picker
+   - Poster analysis integration
+
+3. ProfileScreen.tsx (Right Tab - 👤)
+   - "Continue with Google" button
+   - "Sign in with Email" button
+   - "Why Log In?" benefits list
+
+4. MusicScreen.tsx (Alternative home)
+   - Animated music icon
+   - Import Playlist button
+   - Photo Scan button
+
+🎨 COMPONENTS (3 reusable components):
+
+1. EventCard.tsx
+   - Event image with gradient fallback
+   - Artist name & event title
+   - Date & venue
+   - Match percentage badge (optional)
+   - Ticket price
+   - Tap handler
+
+2. VenueCard.tsx
+   - Venue image with gradient fallback
+   - Venue name & city
+   - Upcoming events count
+   - Compact for horizontal scroll
+
+3. CityFilter.tsx
+   - Horizontal scrolling cities
+   - Active/inactive states
+   - Orange active styling
+
+🔌 API SERVICE:
+
+api.ts provides:
+- Axios client with auth interceptors
+- Token management (AsyncStorage)
+- Authentication endpoints
+- Events & venues fetching
+- Music analysis
+- Poster scanning
+
+📝 TYPES:
+
+index.ts defines:
+- Event (id, name, artist, date, venue, match%, genre, price)
+- Venue (id, name, address, city, capacity, events)
+- User (id, email, name, musicService, favorites)
+- MusicPlaylist, Track
+- Navigation types
+
+⚙️ CONSTANTS:
+
+colors.ts exports:
+- Color palette (primary, secondary, purple, backgrounds)
+- Spacing system (xs to xxl)
+- Border radius (sm to full)
+- Font sizes (xs to xxxl)
+
+File Count Summary
+==================
+- Total TypeScript files: 15
+- Screens: 4
+- Components: 3
+- Services: 1
+- Config files: 4
+- Documentation: 4
+
+Lines of Code (approx)
+======================
+- Screens: ~600 lines
+- Components: ~350 lines
+- Services: ~150 lines
+- Navigation: ~100 lines
+- Types & Constants: ~100 lines
+- Total: ~1,300 lines
